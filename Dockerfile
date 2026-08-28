@@ -40,12 +40,34 @@ COPY pkg/ pkg/
 RUN GOGC=75 CGO_ENABLED=1 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build -a -o manager cmd/main.go
 RUN GOGC=75 CGO_ENABLED=1 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build -a -o enoexec-daemon cmd/enoexec-daemon/main.go
 
+# Trimmer stage: use the runtime image (which has ldd) to discover shared library
+# dependencies and assemble a minimal root filesystem.
+FROM ${RUNTIME_IMAGE} as trimmer
+COPY --from=builder /workspace/manager /workspace/enoexec-daemon /usr/local/bin/
+RUN mkdir -p /runtime/usr/local/bin /runtime/etc/pki/tls/certs /runtime/etc /runtime/lib64 /runtime/lib && \
+    cp /usr/local/bin/manager /usr/local/bin/enoexec-daemon /runtime/usr/local/bin/ && \
+    for bin in /usr/local/bin/manager /usr/local/bin/enoexec-daemon; do \
+        ldd "$bin" 2>/dev/null | grep -oP '(?<==> )\S+' | while read lib; do \
+            dir="/runtime$(dirname "$lib")" && \
+            mkdir -p "$dir" && \
+            cp -L "$lib" "$dir/"; \
+        done; \
+    done && \
+    cp -rL /etc/pki/tls/certs/ca-bundle.crt /runtime/etc/pki/tls/certs/ && \
+    if [ -d /usr/share/zoneinfo ]; then \
+        mkdir -p /runtime/usr/share && \
+        cp -rL /usr/share/zoneinfo /runtime/usr/share/zoneinfo; \
+    fi && \
+    echo "65532:x:65532:65532:nonroot:/:" > /runtime/etc/passwd && \
+    echo "65532:x:65532:" > /runtime/etc/group && \
+    cp -L /lib64/ld-linux-*.so.* /runtime/lib64/ 2>/dev/null; \
+    cp -L /lib/ld-linux-*.so.* /runtime/lib/ 2>/dev/null; \
+    true
 
-# Use UBI minimal as base image to package the manager binary
-FROM ${RUNTIME_IMAGE}
+# Final minimal image with no shell, no package manager, no unnecessary files.
+FROM scratch
+COPY --from=trimmer /runtime/ /
 WORKDIR /
-COPY --from=builder /workspace/manager .
-COPY --from=builder /workspace/enoexec-daemon .
 COPY LICENSE /licenses/license.txt
 
 USER 65532:65532
@@ -70,4 +92,4 @@ LABEL summary="The Multiarch Tuning Operator enhances the user experience for ad
 LABEL io.k8s.display-name="Multiarch Tuning Operator"
 LABEL io.openshift.tags="openshift,operator,multiarch,scheduling"
 
-ENTRYPOINT ["/manager"]
+ENTRYPOINT ["/usr/local/bin/manager"]
