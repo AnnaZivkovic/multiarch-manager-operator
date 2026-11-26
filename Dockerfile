@@ -1,5 +1,8 @@
+# BUILD_IMAGE must match the context image in rpms.in.yaml: the hermetic lockfile is
+# resolved against it, so a different tag here would make the lockfile stale.
 ARG BUILD_IMAGE=registry.access.redhat.com/ubi9/go-toolset:1.26
-ARG RUNTIME_IMAGE=registry.access.redhat.com/ubi9/ubi-minimal:latest
+ARG RUNTIME_IMAGE=registry.access.redhat.com/ubi9/ubi-micro:latest
+ARG RUNTIME_TOOLS_IMAGE=registry.access.redhat.com/ubi9/ubi:latest
 FROM ${BUILD_IMAGE} as builder
 ARG TARGETOS
 ARG TARGETARCH
@@ -40,9 +43,20 @@ COPY pkg/ pkg/
 RUN GOGC=75 CGO_ENABLED=1 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build -a -o manager cmd/main.go
 RUN GOGC=75 CGO_ENABLED=1 GOOS=${TARGETOS:-linux} GOARCH=${TARGETARCH} go build -a -o enoexec-daemon cmd/enoexec-daemon/main.go
 
-# Trimmer stage: use the runtime image (which has ldd) to discover shared library
-# dependencies and assemble a minimal root filesystem.
-FROM ${RUNTIME_IMAGE} as trimmer
+# Populate UBI micro using the separate tools stage; no package manager is shipped.
+FROM ${RUNTIME_IMAGE} as runtime-base
+
+FROM ${RUNTIME_TOOLS_IMAGE} as runtime-rootfs
+COPY --from=runtime-base / /mnt/rootfs
+RUN dnf install -y --installroot /mnt/rootfs \
+        --setopt install_weak_deps=False --setopt tsflags=nodocs \
+        gpgme gnupg2 ca-certificates openssl-libs && \
+    dnf --installroot /mnt/rootfs clean all && \
+    rm -rf /mnt/rootfs/var/cache/dnf /mnt/rootfs/var/log/dnf* /mnt/rootfs/var/log/hawkey.log
+
+# Discover linked libraries in the populated runtime filesystem before trimming.
+FROM runtime-base as trimmer
+COPY --from=runtime-rootfs /mnt/rootfs/ /
 COPY --from=builder /workspace/manager /workspace/enoexec-daemon /usr/local/bin/
 RUN mkdir -p /runtime/usr/local/bin /runtime/etc/pki/tls/certs /runtime/etc /runtime/lib64 /runtime/lib && \
     cp /usr/local/bin/manager /usr/local/bin/enoexec-daemon /runtime/usr/local/bin/ && \
