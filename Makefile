@@ -256,7 +256,7 @@ docker-buildx: manifests generate ## Build and push docker image for the manager
 	- docker buildx create --name project-v3-builder
 	docker buildx use project-v3-builder
 	- docker buildx build --push --platform=$(PLATFORMS) --tag ${IMG} -f Dockerfile \
- 		--build-arg BUILD_IMAGE=$(BUILD_IMAGE) --build-arg RUNTIME_IMAGE=$(RUNTIME_IMAGE) \
+		--build-arg BUILD_IMAGE=$(BUILD_IMAGE) --build-arg RUNTIME_IMAGE=$(RUNTIME_IMAGE) \
 		--build-arg RUNTIME_TOOLS_IMAGE=$(RUNTIME_TOOLS_IMAGE) .
 	- [ -f .persistent-buildx ] || docker buildx rm project-v3-builder
 	# rm Dockerfile.cross

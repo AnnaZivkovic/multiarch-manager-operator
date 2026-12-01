@@ -48,7 +48,9 @@ FROM ${RUNTIME_IMAGE} as runtime-base
 
 FROM ${RUNTIME_TOOLS_IMAGE} as runtime-rootfs
 COPY --from=runtime-base / /mnt/rootfs
+# Use tools-stage repos (prefetched by Konflux), not the public repos inside the installroot.
 RUN dnf install -y --installroot /mnt/rootfs \
+        --setopt=reposdir=/etc/yum.repos.d \
         --setopt install_weak_deps=False --setopt tsflags=nodocs \
         gpgme gnupg2 ca-certificates openssl-libs && \
     dnf --installroot /mnt/rootfs clean all && \
