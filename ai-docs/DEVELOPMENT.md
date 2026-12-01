@@ -24,9 +24,30 @@ The standard `Dockerfile` is the single build definition for local, CI and
 Konflux builds (consolidated in MULTIARCH-6532). It builds `manager` and
 `enoexec-daemon` with `CGO_ENABLED=1` and `GOEXPERIMENT=strictfipsruntime` on
 the `ubi9/go-toolset` builder (a Red Hat toolchain — upstream `golang` images
-do **not** support the `strictfipsruntime` experiment) and runs on
-`ubi9/ubi-micro` (runtime packages installed by `dnf --installroot` in a separate
-tools stage) as non-root user `65532:65532`.
+do **not** support the `strictfipsruntime` experiment). A tools stage installs
+runtime packages into `ubi9/ubi-micro` using `dnf --installroot`, then
+`hack/trim-runtime.py` assembles a shell-free `scratch` filesystem running as
+non-root user `65532:65532`. Binaries retain `/manager` and `/enoexec-daemon` paths.
+
+The trimmer keeps GPG helpers, their shared libraries and architecture-specific
+loaders, CA certificates, crypto configuration/providers, NSS modules and package
+licenses. Required file copies and dependency discovery fail the build on error.
+No shell, package manager, Python or source RPM database is shipped.
+
+`/usr/share/mto/runtime.spdx.json` records retained files, SHA-256 checksums and
+originating RPM versions/purls. It describes retained file subsets, not complete
+installed RPMs, and complements rather than replaces Konflux's Go module SBOM.
+RPM-database scanners cannot inventory this image: extract this SPDX document
+and supply it explicitly to an SPDX-capable scanner. Konflux's generated/attached
+SBOM must be checked for retained RPM coverage before release; automatic merging
+of this embedded inventory is not assumed.
+
+Run `make verify-runtime-image IMG=<image>` to inspect the image externally and
+check file inventory, absent shells/package managers, binary startup and real
+GPG signature verification (including a tampered-message negative control).
+Requires host Python 3.9+, tar and the configured container engine.
+Run `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s hack -p test_trim_runtime.py`
+for dependency parser, copy and inventory regression tests.
 
 **gpgme-devel dependency:** the builder stage installs `gpgme-devel` from the
 public UBI 9 CodeReady Builder repository. Locally this resolves online from
@@ -54,7 +75,8 @@ two `rpm` entries). The RPM inputs are:
 During the hermetic build the pipeline mounts the prefetched RPMs as a local
 repository over `/etc/yum.repos.d`, so the `dnf install -y gpgme-devel` in the
 builder stage and the `dnf --installroot` in the runtime tools stage both work
-unchanged without network access.
+without network access. The latter explicitly sets
+`--setopt=reposdir=/etc/yum.repos.d` to avoid the public repositories inside the installroot.
 
 **Regenerating the lockfile** (required whenever the builder image version
 changes, packages are added/removed, or dependencies drift):

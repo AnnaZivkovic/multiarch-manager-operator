@@ -56,35 +56,19 @@ RUN dnf install -y --installroot /mnt/rootfs \
     dnf --installroot /mnt/rootfs clean all && \
     rm -rf /mnt/rootfs/var/cache/dnf /mnt/rootfs/var/log/dnf* /mnt/rootfs/var/log/hawkey.log
 
-# Discover linked libraries in the populated runtime filesystem before trimming.
-FROM runtime-base as trimmer
-COPY --from=runtime-rootfs /mnt/rootfs/ /
-COPY --from=builder /workspace/manager /workspace/enoexec-daemon /usr/local/bin/
-RUN mkdir -p /runtime/usr/local/bin /runtime/etc/pki/tls/certs /runtime/etc /runtime/lib64 /runtime/lib && \
-    cp /usr/local/bin/manager /usr/local/bin/enoexec-daemon /runtime/usr/local/bin/ && \
-    for bin in /usr/local/bin/manager /usr/local/bin/enoexec-daemon; do \
-        ldd "$bin" 2>/dev/null | grep -oP '(?<==> )\S+' | while read lib; do \
-            dir="/runtime$(dirname "$lib")" && \
-            mkdir -p "$dir" && \
-            cp -L "$lib" "$dir/"; \
-        done; \
-    done && \
-    cp -rL /etc/pki/tls/certs/ca-bundle.crt /runtime/etc/pki/tls/certs/ && \
-    if [ -d /usr/share/zoneinfo ]; then \
-        mkdir -p /runtime/usr/share && \
-        cp -rL /usr/share/zoneinfo /runtime/usr/share/zoneinfo; \
-    fi && \
-    echo "65532:x:65532:65532:nonroot:/:" > /runtime/etc/passwd && \
-    echo "65532:x:65532:" > /runtime/etc/group && \
-    cp -L /lib64/ld-linux-*.so.* /runtime/lib64/ 2>/dev/null; \
-    cp -L /lib/ld-linux-*.so.* /runtime/lib/ 2>/dev/null; \
-    true
+# Assemble in the tools stage so neither Python nor a shell is shipped.
+FROM runtime-rootfs as trimmer
+COPY --from=builder /workspace/manager /mnt/rootfs/manager
+COPY --from=builder /workspace/enoexec-daemon /mnt/rootfs/enoexec-daemon
+COPY LICENSE /mnt/rootfs/licenses/license.txt
+COPY hack/trim-runtime.py hack/test_trim_runtime.py /
+RUN PYTHONDONTWRITEBYTECODE=1 python3 /test_trim_runtime.py && \
+    python3 /trim-runtime.py /mnt/rootfs /runtime
 
 # Final minimal image with no shell, no package manager, no unnecessary files.
 FROM scratch
 COPY --from=trimmer /runtime/ /
 WORKDIR /
-COPY LICENSE /licenses/license.txt
 
 USER 65532:65532
 LABEL com.redhat.component="Multiarch Tuning Operator"
@@ -108,4 +92,4 @@ LABEL summary="The Multiarch Tuning Operator enhances the user experience for ad
 LABEL io.k8s.display-name="Multiarch Tuning Operator"
 LABEL io.openshift.tags="openshift,operator,multiarch,scheduling"
 
-ENTRYPOINT ["/usr/local/bin/manager"]
+ENTRYPOINT ["/manager"]

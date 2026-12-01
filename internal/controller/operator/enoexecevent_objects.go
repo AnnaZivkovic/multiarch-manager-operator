@@ -145,7 +145,7 @@ func buildDaemonSetENoExecEvent(serviceAccount string, name string, logVerbosity
 
 							Args: args,
 							Command: []string{
-								"/usr/local/bin/enoexec-daemon",
+								"/enoexec-daemon",
 								fmt.Sprintf("--initial-log-level=%d",
 									logVerbosity),
 							},

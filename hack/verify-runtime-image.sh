@@ -1,85 +1,81 @@
 #!/bin/bash
-# Checks that a runtime image has what the shipped binaries need at runtime, and no package manager.
-#
-# Usage: hack/verify-runtime-image.sh <image>
-# Environment:
-#   ENGINE               container engine to use (default: podman)
-#   RUNTIME_TOOLS_IMAGE  image providing rpm to list the image packages (podman only,
-#                        default: registry.access.redhat.com/ubi9/ubi:latest)
-
+# Inspect shell-free runtime externally; requires Python 3 and tar on the host.
+# Usage: ENGINE=podman hack/verify-runtime-image.sh <image>
 set -euo pipefail
-
 IMAGE=${1:?"usage: $0 <image>"}
 ENGINE=${ENGINE:-podman}
-RUNTIME_TOOLS_IMAGE=${RUNTIME_TOOLS_IMAGE:-registry.access.redhat.com/ubi9/ubi:latest}
+root=$(mktemp -d)
+container=
+cleanup() {
+    if [ -n "${container}" ]; then "${ENGINE}" rm "${container}" >/dev/null; fi
+    rm -rf "${root}"
+}
+trap cleanup EXIT
 
-failed=0
-pass() { echo "PASS: $*"; }
-fail() { echo "FAIL: $*"; failed=1; }
+[ "$("${ENGINE}" image inspect --format '{{.Config.User}}' "${IMAGE}")" = '65532:65532' ]
+[ "$("${ENGINE}" image inspect --format '{{json .Config.Entrypoint}}' "${IMAGE}")" = '["/manager"]' ]
+container=$("${ENGINE}" create "${IMAGE}")
+"${ENGINE}" export "${container}" | tar --no-same-owner -xf - -C "${root}"
+python3 - "${root}" <<'PY'
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
 
-echo "Verifying runtime image ${IMAGE}"
+root = Path(sys.argv[1])
+sbom_path = root / 'usr/share/mto/runtime.spdx.json'
+sbom = json.loads(sbom_path.read_text())
+assert sbom['spdxVersion'] == 'SPDX-2.3'
+assert sbom['packages'], 'empty package provenance'
+for name in ('sh', 'bash', 'dash', 'busybox', 'dnf', 'microdnf', 'yum', 'rpm', 'python3'):
+    for directory in ('bin', 'sbin', 'usr/bin', 'usr/sbin'):
+        path = root / directory / name
+        assert not path.exists() and not path.is_symlink(), f'forbidden executable: {path}'
+for path in ('manager', 'enoexec-daemon', 'usr/bin/gpg2', 'usr/bin/gpg-agent', 'usr/bin/gpgconf',
+             'usr/lib64/libcrypto.so.3', 'usr/lib64/ossl-modules/fips.so', 'licenses/license.txt'):
+    assert (root / path).is_file(), f'missing runtime file: {path}'
+assert (root / 'etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem').stat().st_size, 'empty CA bundle'
+# A complete source RPM database would claim files intentionally removed by trimming.
+for path in ('var/lib/rpm/rpmdb.sqlite', 'usr/lib/sysimage/rpm/rpmdb.sqlite'):
+    assert not (root / path).exists(), 'untrimmed RPM database misrepresents runtime contents'
+recorded = set()
+for entry in sbom['files']:
+    path = root / entry['fileName'].removeprefix('./')
+    recorded.add(path)
+    if path.is_symlink():
+        assert entry['comment'] == 'symlink:' + os.readlink(path)
+        data = os.readlink(path).encode()
+    else:
+        data = path.read_bytes()
+    assert hashlib.sha256(data).hexdigest() == entry['checksums'][0]['checksumValue'], f'hash mismatch: {path}'
+actual = {p for p in root.rglob('*') if (p.is_file() or p.is_symlink()) and p != sbom_path}
+assert recorded == actual, f'inventory mismatch: missing={actual-recorded}, stale={recorded-actual}'
+print(f"PASS: shell-free filesystem; {len(recorded)} inventoried files, {len(sbom['packages'])} RPM origins")
+PY
 
-# Image configuration
-user=$("${ENGINE}" image inspect --format '{{.Config.User}}' "${IMAGE}")
-if [ "${user}" = "65532:65532" ]; then pass "runs as user ${user}"; else fail "runs as user '${user}', expected 65532:65532"; fi
-entrypoint=$("${ENGINE}" image inspect --format '{{json .Config.Entrypoint}}' "${IMAGE}")
-if [ "${entrypoint}" = '["/manager"]' ]; then pass "entrypoint ${entrypoint}"; else fail "entrypoint ${entrypoint}, expected [\"/manager\"]"; fi
-
-# Checks run inside the image, as the image user.
-# shellcheck disable=SC2016 # the script is expanded inside the container
-if ! "${ENGINE}" run --rm --entrypoint /bin/sh "${IMAGE}" -c '
-failed=0
-pass() { echo "PASS: $*"; }
-fail() { echo "FAIL: $*"; failed=1; }
-
-for tool in microdnf dnf yum rpm; do
-    if command -v "${tool}" >/dev/null 2>&1; then fail "package manager tool present: ${tool}"; else pass "no ${tool}"; fi
-done
-
-# -h prints the flags and exits. If the dynamic loader cannot find a shared library the binary links
-# (libgpgme, libassuan, libgpg-error, glibc), the binary does not start: the loader prints an error
-# and exits with 127.
 for binary in /manager /enoexec-daemon; do
-    rc=0
-    out=$("${binary}" -h 2>&1) || rc=$?
-    case "${out}" in
-        *"error while loading shared libraries"*) fail "${binary} cannot load its shared libraries: ${out}" ;;
-        *) if [ "${rc}" -eq 127 ]; then fail "${binary} does not start (exit 127): ${out}"; else pass "${binary} starts"; fi ;;
-    esac
+    output=$("${ENGINE}" run --rm --entrypoint "${binary}" "${IMAGE}" -h 2>&1)
+    [ -n "${output}" ]
+    echo "PASS: ${binary} starts"
 done
-
-# gpgme runs gpg to verify image signatures.
-if gpg --version >/dev/null 2>&1; then pass "gpg available"; else fail "gpg missing"; fi
-if [ -s /etc/pki/tls/certs/ca-bundle.crt ]; then pass "CA bundle present"; else fail "CA bundle missing"; fi
-# The FIPS-enabled Go toolchain loads libcrypto and the OpenSSL FIPS provider at runtime.
-if [ -e /usr/lib64/libcrypto.so.3 ]; then pass "libcrypto present"; else fail "libcrypto missing"; fi
-if [ -e /usr/lib64/ossl-modules/fips.so ]; then pass "OpenSSL FIPS provider present"; else fail "OpenSSL FIPS provider missing"; fi
-if [ -e /var/lib/rpm/rpmdb.sqlite ] || [ -e /usr/lib/sysimage/rpm/rpmdb.sqlite ]; then
-    pass "rpm database present"
-else
-    fail "rpm database missing: scanners cannot list the image packages"
-fi
-exit "${failed}"
-'; then
-    failed=1
-fi
-
-# Package inventory, read from the image rpm database as a scanner would (podman only).
-if [ "${ENGINE}" = "podman" ]; then
-    if packages=$(podman run --rm --mount "type=image,source=${IMAGE},destination=/target" \
-            "${RUNTIME_TOOLS_IMAGE}" rpm --root /target -qa --qf '%{NAME}\n' | sort); then
-        pass "rpm inventory readable: $(echo "${packages}" | wc -l) packages"
-        echo "${packages}" | tr '\n' ' '
-        echo
-    else
-        fail "cannot read the rpm inventory"
-    fi
-fi
-
-echo "Image size: $("${ENGINE}" image inspect --format '{{.Size}}' "${IMAGE}" | numfmt --to=si)B"
-
-if [ "${failed}" -ne 0 ]; then
-    echo "Runtime image verification FAILED"
+"${ENGINE}" run --rm --entrypoint /usr/bin/gpg "${IMAGE}" --version >/dev/null
+"${ENGINE}" run --rm --entrypoint /usr/bin/gpgconf "${IMAGE}" --show-versions >/dev/null
+echo 'PASS: GPG and GPG configuration helpers start'
+# Fixed public test key only; no private key is checked in.
+mkdir "${root}/fixtures"
+cp "$(dirname "$0")/testdata/runtime-signature/"* "${root}/fixtures/"
+gpg_verify() {
+    "${ENGINE}" run --rm -v "${root}/fixtures:/fixtures:ro,Z" --entrypoint /usr/bin/gpg "${IMAGE}" \
+        --batch --homedir /tmp --no-default-keyring --keyring /fixtures/keyring.gpg \
+        --verify /fixtures/message.sig /fixtures/message
+}
+gpg_verify
+printf 'tampered\n' > "${root}/fixtures/message"
+if gpg_verify >/dev/null 2>&1; then
+    echo 'FAIL: GPG accepted tampered message' >&2
     exit 1
 fi
-echo "Runtime image verification passed"
+echo 'PASS: valid signature accepted; tampered message rejected'
+echo "Image size: $("${ENGINE}" image inspect --format '{{.Size}}' "${IMAGE}") bytes"
+echo 'Runtime image verification passed'
