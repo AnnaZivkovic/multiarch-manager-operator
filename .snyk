@@ -7,3 +7,7 @@ exclude:
     # Snyk Code does not model the repository-root check in resolveReportPath.
     # Only the maintainer controls --report; exclude the CLI entrypoint, not the updater.
     - hack/upgrade-automation/cmd/updater/main.go
+    # Ephemeral RSA TLS keys in test-only registries trigger post-quantum findings.
+    # Excluding these files also hides any future Snyk Code findings in them.
+    - pkg/testing/image/fake/registry/registry.go
+    - pkg/testing/registry/registry.go
