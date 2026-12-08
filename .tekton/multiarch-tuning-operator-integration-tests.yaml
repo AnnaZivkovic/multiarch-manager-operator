@@ -22,8 +22,12 @@ spec:
           - name: source
             emptyDir: { }
         steps:
-          - image: brew.registry.redhat.io/rh-osbs/openshift-golang-builder:rhel_9_1.26
+          - image: registry.access.redhat.com/ubi9/go-toolset:1.26@sha256:0e3894cea4fc077084245e8aa2befc8a7d91a4f60fbf850f0b5b555cbe62ee26
+            securityContext:
+              runAsUser: 0
             env:
+              - name: CGO_ENABLED
+                value: "1"
               - name: SNAPSHOT
                 value: $(params.SNAPSHOT)
             computeResources:
@@ -41,13 +45,14 @@ spec:
               set -euo pipefail
 
               # Extract git URL and revision from SNAPSHOT parameter
-              # Uses Python for JSON parsing (available in golang-builder image)
+              # Uses Python for JSON parsing (available in go-toolset image)
               read -r URL REVISION <<< $(python3 -c "
               import json
               snapshot = json.loads('''${SNAPSHOT}''')
               components = snapshot.get('components', [])
-              if components:
-                  comp = components[0]
+              for comp in components:
+                  if comp.get('name') != 'multiarch-tuning-operator':
+                      continue
                   url = comp.get('source', {}).get('git', {}).get('url', '')
                   rev = comp.get('source', {}).get('git', {}).get('revision', '')
                   if not url:
@@ -55,6 +60,7 @@ spec:
                   if not rev:
                       rev = comp.get('revision', '')
                   print(url, rev)
+                  break
               ")
 
               # Fallback: Fetch from Snapshot resource if not in parameter (group tests)
@@ -83,7 +89,7 @@ spec:
                   snapshot = json.load(sys.stdin)
                   components = snapshot.get('spec', {}).get('components', [])
                   for comp in components:
-                      if 'multiarch-tuning-operator' in comp.get('name', ''):
+                      if comp.get('name') == 'multiarch-tuning-operator':
                           url = comp.get('source', {}).get('git', {}).get('url', '')
                           rev = comp.get('source', {}).get('git', {}).get('revision', '')
                           if url and rev:
@@ -108,6 +114,11 @@ spec:
               git remote add origin "$URL"
               git fetch origin "$REVISION"
               git checkout FETCH_HEAD
+
+              # Match the Dockerfile builder's CGO dependency for containers/image.
+              dnf install -y gpgme-devel
+              dnf clean all
+              go version
 
               echo "Running integration tests..."
               make unit NO_DOCKER=1
