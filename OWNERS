@@ -5,6 +5,8 @@ reviewers:
   - jcpowermac
   - bshaw7
   - nischawl
+  - mtulio
+  - vr4manta
 approvers:
   - aleskandro
   - AnnaZivkovic 
@@ -12,4 +14,6 @@ approvers:
   - jcpowermac
   - bshaw7
   - nischawl
+  - mtulio
+  - vr4manta
 components: multiarch-tuning-operator
