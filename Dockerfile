@@ -1,7 +1,7 @@
 # Keep BUILD_IMAGE identical to the context image in rpms.in.yaml, and RUNTIME_IMAGE identical to the
 # one in runtime/rpms.in.yaml: the hermetic lockfiles are resolved against them. The tags are mutable,
 # so regenerate the lockfiles (make rpm-lockfile) when the images they point to are updated.
-ARG BUILD_IMAGE=registry.access.redhat.com/ubi9/go-toolset:1.26
+ARG BUILD_IMAGE=registry.access.redhat.com/ubi9/go-toolset:1.27
 ARG RUNTIME_IMAGE=registry.access.redhat.com/ubi9/ubi-micro:latest
 ARG RUNTIME_TOOLS_IMAGE=registry.access.redhat.com/ubi9/ubi:latest
 FROM ${BUILD_IMAGE} as builder
