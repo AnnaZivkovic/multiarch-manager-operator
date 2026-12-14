@@ -416,6 +416,125 @@ for PIPELINE in single-arch-build-pipeline multi-arch-build-pipeline; do
     fi
 done
 
+# ── Test: bundle run-script version matches referenced operator image ──
+# Konflux builds operator and bundle from different commits (component-update
+# merges). The bundle must take its version suffix from the operator revision
+# recorded in the component-update commit, or snapshot validation fails on
+# operator/bundle version label mismatch.
+echo ""
+echo "── Bundle run-script operator-rev versioning ──"
+
+SINGLE_ARCH="$REPO_ROOT/.tekton/single-arch-build-pipeline.yaml"
+MULTI_ARCH="$REPO_ROOT/.tekton/multi-arch-build-pipeline.yaml"
+
+extract_run_script() {
+    python3 - "$1" <<'PYEOF'
+import sys, yaml
+with open(sys.argv[1]) as f:
+    pipe = yaml.safe_load(f)
+for task in pipe["spec"]["tasks"]:
+    if task["name"] == "run-script":
+        for p in task["params"]:
+            if p["name"] == "SCRIPT":
+                print(p["value"])
+                sys.exit(0)
+sys.exit(1)
+PYEOF
+}
+
+# Builds a fixture repo mimicking v1.x after a component-update merge:
+#   base (tagged v1.4.1) -> operator nudge -> component-update -> merge HEAD
+# $2 = digest prefix the component-update commit references.
+make_fixture() {
+    local FIXTURE="$1" DIGEST_PREFIX="$2"
+    FIXTURE_OPERATOR_SHA=""
+    rm -rf "$FIXTURE"; mkdir -p "$FIXTURE/hack"
+    git -C "$FIXTURE" init -q -b main
+    git -C "$FIXTURE" config user.email test@test && git -C "$FIXTURE" config user.name test
+    printf 'VERSION ?= 1.4.1\n' > "$FIXTURE/Makefile"
+    printf 'ARG IMG=registry.redhat.io/x/y@sha256:%sc57b43c57fd89418ad507d3939e00e620f38f82bbce303afbe960099\n' "$DIGEST_PREFIX" > "$FIXTURE/bundle.Dockerfile"
+    printf '#!/bin/sh\necho "STUB_VERSION=$1"\n' > "$FIXTURE/hack/bump-version.sh"
+    chmod +x "$FIXTURE/hack/bump-version.sh"
+    git -C "$FIXTURE" add -A && git -C "$FIXTURE" commit -qm "base [clean-version]"
+    git -C "$FIXTURE" tag v1.4.1
+    git -C "$FIXTURE" commit -qm "rebuild release nudge" --allow-empty
+    FIXTURE_OPERATOR_SHA=$(git -C "$FIXTURE" rev-parse HEAD)
+    git -C "$FIXTURE" checkout -q -b cu
+    git -C "$FIXTURE" commit -qm "chore(deps): update multiarch-tuning-operator-v1-x to ${DIGEST_PREFIX}
+
+Image created from 'https://github.com/openshift/multiarch-tuning-operator?rev=$FIXTURE_OPERATOR_SHA'" --allow-empty
+    git -C "$FIXTURE" checkout -q main
+    git -C "$FIXTURE" merge -q --no-ff cu -m "Merge pull request #637"
+}
+
+SINGLE_SCRIPT=$(extract_run_script "$SINGLE_ARCH")
+if [ -n "$SINGLE_SCRIPT" ]; then
+    pass "extract run-script from single-arch pipeline"
+else
+    fail "extract run-script from single-arch pipeline"
+fi
+MULTI_SCRIPT=$(extract_run_script "$MULTI_ARCH")
+if [ -n "$MULTI_SCRIPT" ]; then
+    pass "extract run-script from multi-arch pipeline"
+else
+    fail "extract run-script from multi-arch pipeline"
+fi
+
+# Case 1: IMG digest matches component-update commit -> version uses operator rev.
+FIX1="$TMPDIR/fix-oprev"
+make_fixture "$FIX1" "0eb73a2"
+if [ -n "$FIXTURE_OPERATOR_SHA" ]; then
+    OUTPUT1=$(cd "$FIX1" && bash -c "$SINGLE_SCRIPT" 2>&1)
+    EXPECTED1="1.4.1+${FIXTURE_OPERATOR_SHA:0:7}"
+    if echo "$OUTPUT1" | grep -q "STUB_VERSION=$EXPECTED1"; then
+        pass "bundle version uses operator revision from component-update commit"
+    else
+        fail "bundle version uses operator revision (expected $EXPECTED1, got $(echo "$OUTPUT1" | grep STUB_VERSION))"
+    fi
+else
+    fail "fixture setup for operator-rev case"
+fi
+
+# Case 2: nudge commit ON TOP of the CU merge -> CU is stale (not in HEAD's
+# own merge), IMG still points at the old operator. Must fall back to HEAD so
+# version labels match the operator built at this commit, not the old rev.
+FIX2="$TMPDIR/fix-stale-cu"
+make_fixture "$FIX2" "0eb73a2"
+git -C "$FIX2" commit -qm "rebuild release nudge 2" --allow-empty
+OUTPUT2=$(cd "$FIX2" && bash -c "$SINGLE_SCRIPT" 2>&1)
+HEAD2_SHA=$(git -C "$FIX2" rev-parse HEAD)
+EXPECTED2="1.4.1+${HEAD2_SHA:0:7}"
+if echo "$OUTPUT2" | grep -q "STUB_VERSION=$EXPECTED2"; then
+    pass "bundle version ignores stale component-update from before HEAD's merge"
+else
+    fail "bundle version ignores stale component-update (expected $EXPECTED2, got $(echo "$OUTPUT2" | grep STUB_VERSION))"
+fi
+
+# Case 3: IMG digest has no matching component-update -> version falls back to HEAD.
+FIX3="$TMPDIR/fix-fallback"
+make_fixture "$FIX3" "0eb73a2"
+sed -i 's/@sha256:0eb73a2/@sha256:ffffbbb/' "$FIX3/bundle.Dockerfile"
+OUTPUT3=$(cd "$FIX3" && bash -c "$SINGLE_SCRIPT" 2>&1)
+HEAD3_SHA=$(git -C "$FIX3" rev-parse HEAD)
+EXPECTED3="1.4.1+${HEAD3_SHA:0:7}"
+if echo "$OUTPUT3" | grep -q "STUB_VERSION=$EXPECTED3"; then
+    pass "bundle version falls back to HEAD when no matching component-update"
+else
+    fail "bundle version falls back to HEAD (expected $EXPECTED3, got $(echo "$OUTPUT3" | grep STUB_VERSION))"
+fi
+
+# Structural: operator (multi-arch) pipeline must keep HEAD-based versioning.
+if echo "$MULTI_SCRIPT" | grep -q "OPERATOR_REV"; then
+    fail "multi-arch (operator) pipeline must not use operator-rev lookup"
+else
+    pass "multi-arch (operator) pipeline keeps HEAD-based versioning"
+fi
+if echo "$SINGLE_SCRIPT" | grep -q "OPERATOR_REV"; then
+    pass "single-arch (bundle) pipeline uses operator-rev lookup"
+else
+    fail "single-arch (bundle) pipeline uses operator-rev lookup"
+fi
+
 # ═══════════════════════════════════════════════════════════════════════
 echo ""
 echo "═══════════════════════════════════════════════════════════════"

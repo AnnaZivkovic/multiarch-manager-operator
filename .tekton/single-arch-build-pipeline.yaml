@@ -201,9 +201,34 @@ spec:
           export VERSION
         else
           BASE_VERSION=$(grep -E "^VERSION \?=" Makefile | awk '{print $3}')
-          COMMIT_SHA=$(git rev-parse HEAD)
+          # The bundle must carry the version of the operator image it references
+          # (bundle.Dockerfile ARG IMG), not this build's HEAD: Konflux builds
+          # operator and bundle from different commits (component-update merges),
+          # so HEAD-based versions mismatch and snapshot validation fails.
+          # Component-update commits record both the image digest
+          # ("update <component> to <digest-prefix>") and the operator's source
+          # revision ("Image created from '...?rev=<sha>'").
+          # Only search the current merge (HEAD^1..HEAD): a component-update
+          # from an earlier merge is stale — IMG then still points at the old
+          # operator, and the version must fall back to HEAD to match the
+          # operator built at this commit.
+          IMG_DIGEST=$(sed -n 's/^ARG IMG=.*@sha256:\([0-9a-f]*\)$/\1/p' bundle.Dockerfile 2>/dev/null)
+          OPERATOR_REV=""
+          if [[ -n "$IMG_DIGEST" ]]; then
+            for C in $(git rev-list HEAD^1..HEAD 2>/dev/null); do
+              MSG=$(git log -1 --format='%s%n%b' "$C")
+              if echo "$MSG" | grep -q "to ${IMG_DIGEST:0:7}"; then
+                REV=$(echo "$MSG" | sed -n "s/.*[?&]rev=\([0-9a-f]\{40\}\).*/\1/p" | head -1)
+                if [[ -n "$REV" ]]; then
+                  OPERATOR_REV="$REV"
+                  break
+                fi
+              fi
+            done
+          fi
+          COMMIT_SHA="${OPERATOR_REV:-$(git rev-parse HEAD)}"
           export VERSION="${BASE_VERSION}+${COMMIT_SHA:0:7}"
-          echo "No [clean-version] since ${LAST_TAG:-HEAD~20}, using commit-based version: $VERSION"
+          echo "No [clean-version] since ${LAST_TAG:-HEAD~20}, using commit-based version: $VERSION (operator revision: ${OPERATOR_REV:-HEAD})"
           exec ./hack/bump-version.sh "$VERSION"
         fi
     - name: HERMETIC
