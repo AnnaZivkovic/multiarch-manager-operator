@@ -93,6 +93,7 @@ func (r *Reconciler) Reconcile(ctx context.Context, req ctrl.Request) (ctrl.Resu
 
 	// Log the ENoExecEvent instance
 	logger.Info("Reconciling ENoExecEvent", "name", eNoExecEvent.Name, "namespace", eNoExecEvent.Namespace)
+
 	ret, err := r.reconcile(ctx, eNoExecEvent)
 	// If the reconciliation was successful, or one of the objects was not found, we delete the ENoExecEvent resource.
 	if client.IgnoreNotFound(err) == nil {
