@@ -393,6 +393,29 @@ else
     pass "No grep -A patterns in FBC pipeline"
 fi
 
+# ── Test: build pipelines fetch tags in clone-repository ────────────
+echo ""
+echo "── Build pipeline clone-repository fetchTags ──"
+
+for PIPELINE in single-arch-build-pipeline multi-arch-build-pipeline; do
+    PIPELINE_PATH="$REPO_ROOT/.tekton/$PIPELINE.yaml"
+    # The clone-repository task block: from "name: clone-repository" to the
+    # next "  - name:" task entry.
+    CLONE_BLOCK=$(awk '/^  - name: clone-repository$/{in_task=1; next} /^  - name: /{in_task=0} in_task' "$PIPELINE_PATH")
+
+    if echo "$CLONE_BLOCK" | grep -q -- '- name: fetchTags'; then
+        pass "$PIPELINE sets fetchTags on clone-repository"
+    else
+        fail "$PIPELINE missing fetchTags on clone-repository (git describe cannot find release tags without it)"
+    fi
+
+    if echo "$CLONE_BLOCK" | grep -A1 -- '- name: fetchTags' | grep -q '"true"'; then
+        pass "$PIPELINE fetchTags is true"
+    else
+        fail "$PIPELINE fetchTags is not true"
+    fi
+done
+
 # ═══════════════════════════════════════════════════════════════════════
 echo ""
 echo "═══════════════════════════════════════════════════════════════"
