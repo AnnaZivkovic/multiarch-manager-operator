@@ -86,6 +86,8 @@ var (
 	simulateMonitoringCheckFailure atomic.Bool
 	// simulateVAPUnavailable makes the ValidatingAdmissionPolicy availability check report the API as absent while set.
 	simulateVAPUnavailable atomic.Bool
+	// simulateVAPCheckError makes the same check fail with a discovery error while set.
+	simulateVAPCheckError atomic.Bool
 )
 
 func init() {
@@ -276,6 +278,9 @@ func runManager() {
 	vapAvailableFunc = func(ctx context.Context, r *ClusterPodPlacementConfigReconciler) (bool, error) {
 		if simulateVAPUnavailable.Load() {
 			return false, nil
+		}
+		if simulateVAPCheckError.Load() {
+			return false, errors.NewServiceUnavailable("simulated ValidatingAdmissionPolicy availability check failure")
 		}
 		return defaultVAPAvailableFunc(ctx, r)
 	}
