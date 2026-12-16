@@ -74,13 +74,13 @@ arches:
     name: gmp
     evr: 1:6.2.0-13.el9
     sourcerpm: gmp-6.2.0-13.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/gnupg2-2.3.3-5.el9_7.aarch64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/gnupg2-2.3.3-6.el9_9.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 2613215
-    checksum: sha256:dd1113b6c4d5a8ccf4b265ac5e3b944c69dfecbc5798286dbf1464eae82ccffb
+    size: 2613448
+    checksum: sha256:071c82bfd65f5bee13f628cf295a7e63f14fae894eecf144bfb7cc65db35f3ca
     name: gnupg2
-    evr: 2.3.3-5.el9_7
-    sourcerpm: gnupg2-2.3.3-5.el9_7.src.rpm
+    evr: 2.3.3-6.el9_9
+    sourcerpm: gnupg2-2.3.3-6.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/gnutls-3.8.10-9.el9_8.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
     size: 1340249
@@ -263,13 +263,13 @@ arches:
     name: openssl-fips-provider-so
     evr: 3.0.7-11.el9_8
     sourcerpm: openssl-fips-provider-3.0.7-11.el9_8.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/o/openssl-libs-3.5.9-1.el9_9.aarch64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/o/openssl-libs-3.5.10-1.el9_9.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 2297998
-    checksum: sha256:d9a422cd4d50030a0769bccf2e5487f023885643f1163e14e2071908a97645cd
+    size: 2303227
+    checksum: sha256:4763fa387a7193ffd151ab502ae4e3770a65c820f11a9e9bd8e4b4ff57a2d82c
     name: openssl-libs
-    evr: 1:3.5.9-1.el9_9
-    sourcerpm: openssl-3.5.9-1.el9_9.src.rpm
+    evr: 1:3.5.10-1.el9_9
+    sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/p/p11-kit-0.26.4-1.el9_8.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
     size: 589112
@@ -312,13 +312,13 @@ arches:
     name: shadow-utils
     evr: 2:4.9-17.el9
     sourcerpm: shadow-utils-4.9-17.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/sqlite-libs-3.34.1-11.el9_8.aarch64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/sqlite-libs-3.34.1-12.el9_9.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 660770
-    checksum: sha256:0fbb8043f9c02870c831da433f69b856a6674d02b60306d9cc01149ec89ed239
+    size: 660781
+    checksum: sha256:0ba39a53b41a3d55359f92bda9f01ec76d725684ee17416afd174bc6bd1e7a5b
     name: sqlite-libs
-    evr: 3.34.1-11.el9_8
-    sourcerpm: sqlite-3.34.1-11.el9_8.src.rpm
+    evr: 3.34.1-12.el9_9
+    sourcerpm: sqlite-3.34.1-12.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/z/zlib-1.2.11-40.el9.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
     size: 94454
@@ -413,12 +413,12 @@ arches:
     checksum: sha256:d0d8a795eea9ae555da63fbcfc3575425e86bb7e96d117b9ae2785b4f5e82f7c
     name: gmp
     evr: 1:6.2.0-13.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnupg2-2.3.3-5.el9_7.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnupg2-2.3.3-6.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 7623034
-    checksum: sha256:88d0f8bfaf376b52de7a56de608af034ceae7a42ca20e32166bc79199cf2234d
+    size: 7635407
+    checksum: sha256:adfd6412516c4783ebe26f0b2f1e912418b1349a8c394c14498075563a81534c
     name: gnupg2
-    evr: 2.3.3-5.el9_7
+    evr: 2.3.3-6.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-9.el9_8.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 55047557
@@ -557,12 +557,12 @@ arches:
     checksum: sha256:bad3cba96bab0895adcc5a31adcc03ba223ced531bbf37c7f54c16db1c860373
     name: openldap
     evr: 2.6.13-1.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-3.5.9-1.el9_9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-3.5.10-1.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 54059665
-    checksum: sha256:260f03b85c0f0b1169b4a5ac67afe7a8b1537ef9f3153ffc637d498a56a9ef6a
+    size: 54205691
+    checksum: sha256:b998618b7537c534c7cbb97c71c85307f09733052f1246b07c422ec2be673bc4
     name: openssl
-    evr: 1:3.5.9-1.el9_9
+    evr: 1:3.5.10-1.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-fips-provider-3.0.7-11.el9_8.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 28686020
@@ -599,12 +599,12 @@ arches:
     checksum: sha256:96aaea75354d0c85176f47e96f2107de88db093bf31b4baf0abe73c36976526d
     name: shadow-utils
     evr: 2:4.9-17.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-11.el9_8.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-12.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 25117596
-    checksum: sha256:4efcc956008f0468362b41bdba79111c41027b682bcdea3ecca3744cf50ebfd7
+    size: 25131932
+    checksum: sha256:e12cdbf54fd62d3b91b49a0ce753a5e23b520393a80f76b49fc8f036c031468d
     name: sqlite
-    evr: 3.34.1-11.el9_8
+    evr: 3.34.1-12.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zlib-1.2.11-40.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 561153
@@ -684,13 +684,13 @@ arches:
     name: gmp
     evr: 1:6.2.0-13.el9
     sourcerpm: gmp-6.2.0-13.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/gnupg2-2.3.3-5.el9_7.ppc64le.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/gnupg2-2.3.3-6.el9_9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 2804099
-    checksum: sha256:a9650c2049dd15e6fbd731cbe8b6fa8fa3684758a14f0538ffec8c2b22df0d9a
+    size: 2810091
+    checksum: sha256:25aff6185f42cb6237b2c377d3ab7a1aa8bfc52e961b4677ad430e3b62bd4269
     name: gnupg2
-    evr: 2.3.3-5.el9_7
-    sourcerpm: gnupg2-2.3.3-5.el9_7.src.rpm
+    evr: 2.3.3-6.el9_9
+    sourcerpm: gnupg2-2.3.3-6.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/gnutls-3.8.10-9.el9_8.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
     size: 1387107
@@ -873,13 +873,13 @@ arches:
     name: openssl-fips-provider-so
     evr: 3.0.7-11.el9_8
     sourcerpm: openssl-fips-provider-3.0.7-11.el9_8.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/o/openssl-libs-3.5.9-1.el9_9.ppc64le.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/o/openssl-libs-3.5.10-1.el9_9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 2561219
-    checksum: sha256:70491e4c19309a68072b34e94a2868fbc70b38436414344f98c4ace28af6e1b1
+    size: 2573204
+    checksum: sha256:b66e0c8e0c86dd691849757275297ac1da2e467703a8e07eba079d9bbd9a0498
     name: openssl-libs
-    evr: 1:3.5.9-1.el9_9
-    sourcerpm: openssl-3.5.9-1.el9_9.src.rpm
+    evr: 1:3.5.10-1.el9_9
+    sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/p/p11-kit-0.26.4-1.el9_8.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
     size: 621129
@@ -922,13 +922,13 @@ arches:
     name: shadow-utils
     evr: 2:4.9-17.el9
     sourcerpm: shadow-utils-4.9-17.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/s/sqlite-libs-3.34.1-11.el9_8.ppc64le.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/s/sqlite-libs-3.34.1-12.el9_9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 758085
-    checksum: sha256:f51af80eda44e36b51b315a90e44a0bfd2c6c7d4ce4aadd40bac23af3fc43cb8
+    size: 758940
+    checksum: sha256:7a83579e2278bf45cb793a7c188aec4cc2f4ef08cdb1e1e7b09366258edc3573
     name: sqlite-libs
-    evr: 3.34.1-11.el9_8
-    sourcerpm: sqlite-3.34.1-11.el9_8.src.rpm
+    evr: 3.34.1-12.el9_9
+    sourcerpm: sqlite-3.34.1-12.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/z/zlib-1.2.11-40.el9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
     size: 106130
@@ -1023,12 +1023,12 @@ arches:
     checksum: sha256:d0d8a795eea9ae555da63fbcfc3575425e86bb7e96d117b9ae2785b4f5e82f7c
     name: gmp
     evr: 1:6.2.0-13.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnupg2-2.3.3-5.el9_7.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnupg2-2.3.3-6.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 7623034
-    checksum: sha256:88d0f8bfaf376b52de7a56de608af034ceae7a42ca20e32166bc79199cf2234d
+    size: 7635407
+    checksum: sha256:adfd6412516c4783ebe26f0b2f1e912418b1349a8c394c14498075563a81534c
     name: gnupg2
-    evr: 2.3.3-5.el9_7
+    evr: 2.3.3-6.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-9.el9_8.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 55047557
@@ -1167,12 +1167,12 @@ arches:
     checksum: sha256:bad3cba96bab0895adcc5a31adcc03ba223ced531bbf37c7f54c16db1c860373
     name: openldap
     evr: 2.6.13-1.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-3.5.9-1.el9_9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-3.5.10-1.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 54059665
-    checksum: sha256:260f03b85c0f0b1169b4a5ac67afe7a8b1537ef9f3153ffc637d498a56a9ef6a
+    size: 54205691
+    checksum: sha256:b998618b7537c534c7cbb97c71c85307f09733052f1246b07c422ec2be673bc4
     name: openssl
-    evr: 1:3.5.9-1.el9_9
+    evr: 1:3.5.10-1.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-fips-provider-3.0.7-11.el9_8.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 28686020
@@ -1209,12 +1209,12 @@ arches:
     checksum: sha256:96aaea75354d0c85176f47e96f2107de88db093bf31b4baf0abe73c36976526d
     name: shadow-utils
     evr: 2:4.9-17.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-11.el9_8.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-12.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 25117596
-    checksum: sha256:4efcc956008f0468362b41bdba79111c41027b682bcdea3ecca3744cf50ebfd7
+    size: 25131932
+    checksum: sha256:e12cdbf54fd62d3b91b49a0ce753a5e23b520393a80f76b49fc8f036c031468d
     name: sqlite
-    evr: 3.34.1-11.el9_8
+    evr: 3.34.1-12.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zlib-1.2.11-40.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 561153
@@ -1294,13 +1294,13 @@ arches:
     name: gmp
     evr: 1:6.2.0-13.el9
     sourcerpm: gmp-6.2.0-13.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/gnupg2-2.3.3-5.el9_7.s390x.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/gnupg2-2.3.3-6.el9_9.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
-    size: 2581643
-    checksum: sha256:4a2635adb8f4462f0ef9396ef3ccde9b700701d23f3cb4a8e6f23a4ea94e7a50
+    size: 2581877
+    checksum: sha256:f302a879b3ab80bc13c5f7c6b2393aa9e8904896b7818672d650eb0ac779b3f1
     name: gnupg2
-    evr: 2.3.3-5.el9_7
-    sourcerpm: gnupg2-2.3.3-5.el9_7.src.rpm
+    evr: 2.3.3-6.el9_9
+    sourcerpm: gnupg2-2.3.3-6.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/gnutls-3.8.10-9.el9_8.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
     size: 1256149
@@ -1483,13 +1483,13 @@ arches:
     name: openssl-fips-provider-so
     evr: 3.0.7-11.el9_8
     sourcerpm: openssl-fips-provider-3.0.7-11.el9_8.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/o/openssl-libs-3.5.9-1.el9_9.s390x.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/o/openssl-libs-3.5.10-1.el9_9.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
-    size: 2037678
-    checksum: sha256:0e62f6be30b562ffc251dae715e34b1a7c9670167851c8d9cfe06f580bc65ef5
+    size: 2059354
+    checksum: sha256:460afec71ed431abdd6c0d78b47af8baebeff5cd607b63654ccbeaa2b9cd9e71
     name: openssl-libs
-    evr: 1:3.5.9-1.el9_9
-    sourcerpm: openssl-3.5.9-1.el9_9.src.rpm
+    evr: 1:3.5.10-1.el9_9
+    sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/p/p11-kit-0.26.4-1.el9_8.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
     size: 628346
@@ -1532,13 +1532,13 @@ arches:
     name: shadow-utils
     evr: 2:4.9-17.el9
     sourcerpm: shadow-utils-4.9-17.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/s/sqlite-libs-3.34.1-11.el9_8.s390x.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/s/sqlite-libs-3.34.1-12.el9_9.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
-    size: 653093
-    checksum: sha256:5897571d31b7cc9d3e8ef0e7dc9dbf8230bea207c9e926d4fef9fb635ab16f64
+    size: 654657
+    checksum: sha256:89da293ac0fe4afe7ae2d993b91d58cbd09f2f7d7e787fe614c4b3d59254c2d6
     name: sqlite-libs
-    evr: 3.34.1-11.el9_8
-    sourcerpm: sqlite-3.34.1-11.el9_8.src.rpm
+    evr: 3.34.1-12.el9_9
+    sourcerpm: sqlite-3.34.1-12.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/z/zlib-1.2.11-40.el9.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
     size: 100230
@@ -1633,12 +1633,12 @@ arches:
     checksum: sha256:d0d8a795eea9ae555da63fbcfc3575425e86bb7e96d117b9ae2785b4f5e82f7c
     name: gmp
     evr: 1:6.2.0-13.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnupg2-2.3.3-5.el9_7.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnupg2-2.3.3-6.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 7623034
-    checksum: sha256:88d0f8bfaf376b52de7a56de608af034ceae7a42ca20e32166bc79199cf2234d
+    size: 7635407
+    checksum: sha256:adfd6412516c4783ebe26f0b2f1e912418b1349a8c394c14498075563a81534c
     name: gnupg2
-    evr: 2.3.3-5.el9_7
+    evr: 2.3.3-6.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-9.el9_8.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 55047557
@@ -1777,12 +1777,12 @@ arches:
     checksum: sha256:bad3cba96bab0895adcc5a31adcc03ba223ced531bbf37c7f54c16db1c860373
     name: openldap
     evr: 2.6.13-1.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-3.5.9-1.el9_9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-3.5.10-1.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 54059665
-    checksum: sha256:260f03b85c0f0b1169b4a5ac67afe7a8b1537ef9f3153ffc637d498a56a9ef6a
+    size: 54205691
+    checksum: sha256:b998618b7537c534c7cbb97c71c85307f09733052f1246b07c422ec2be673bc4
     name: openssl
-    evr: 1:3.5.9-1.el9_9
+    evr: 1:3.5.10-1.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-fips-provider-3.0.7-11.el9_8.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 28686020
@@ -1819,12 +1819,12 @@ arches:
     checksum: sha256:96aaea75354d0c85176f47e96f2107de88db093bf31b4baf0abe73c36976526d
     name: shadow-utils
     evr: 2:4.9-17.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-11.el9_8.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-12.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 25117596
-    checksum: sha256:4efcc956008f0468362b41bdba79111c41027b682bcdea3ecca3744cf50ebfd7
+    size: 25131932
+    checksum: sha256:e12cdbf54fd62d3b91b49a0ce753a5e23b520393a80f76b49fc8f036c031468d
     name: sqlite
-    evr: 3.34.1-11.el9_8
+    evr: 3.34.1-12.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zlib-1.2.11-40.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 561153
@@ -1918,13 +1918,13 @@ arches:
     name: gmp
     evr: 1:6.2.0-13.el9
     sourcerpm: gmp-6.2.0-13.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/gnupg2-2.3.3-5.el9_7.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/gnupg2-2.3.3-6.el9_9.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 2643700
-    checksum: sha256:03ff58d6f0fd39f3575c830610488d1efd9405ddf8410f78deffdd89f932ecb4
+    size: 2641231
+    checksum: sha256:13b5ae5260b3e11560a6a42f5bc552db9f3273b9ef665b3e5759c8bec0cdfbbe
     name: gnupg2
-    evr: 2.3.3-5.el9_7
-    sourcerpm: gnupg2-2.3.3-5.el9_7.src.rpm
+    evr: 2.3.3-6.el9_9
+    sourcerpm: gnupg2-2.3.3-6.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/gnutls-3.8.10-9.el9_8.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
     size: 1453587
@@ -2107,13 +2107,13 @@ arches:
     name: openssl-fips-provider-so
     evr: 3.0.7-11.el9_8
     sourcerpm: openssl-fips-provider-3.0.7-11.el9_8.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/o/openssl-libs-3.5.9-1.el9_9.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/o/openssl-libs-3.5.10-1.el9_9.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 2433313
-    checksum: sha256:9dfcbcd7ae9f4cb076315411077e25077a6d492d8391b8ef8584c3e9b0c3446b
+    size: 2442014
+    checksum: sha256:060d468c4132dd45abb1f56b61fce22269d094846938e85e6cc8f87f6f857596
     name: openssl-libs
-    evr: 1:3.5.9-1.el9_9
-    sourcerpm: openssl-3.5.9-1.el9_9.src.rpm
+    evr: 1:3.5.10-1.el9_9
+    sourcerpm: openssl-3.5.10-1.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/p/p11-kit-0.26.4-1.el9_8.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
     size: 625862
@@ -2156,13 +2156,13 @@ arches:
     name: shadow-utils
     evr: 2:4.9-17.el9
     sourcerpm: shadow-utils-4.9-17.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/s/sqlite-libs-3.34.1-11.el9_8.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/s/sqlite-libs-3.34.1-12.el9_9.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 665095
-    checksum: sha256:e5c20e933ec01f746a6c59a94cb99f46c6138dab3f387f0d02dab47f356e2e98
+    size: 665692
+    checksum: sha256:05db28a5bed8569e71f3a9259451c59f4c224238708e440ee7b93f06425d2529
     name: sqlite-libs
-    evr: 3.34.1-11.el9_8
-    sourcerpm: sqlite-3.34.1-11.el9_8.src.rpm
+    evr: 3.34.1-12.el9_9
+    sourcerpm: sqlite-3.34.1-12.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/z/zlib-1.2.11-40.el9.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
     size: 95708
@@ -2243,12 +2243,12 @@ arches:
     checksum: sha256:d0d8a795eea9ae555da63fbcfc3575425e86bb7e96d117b9ae2785b4f5e82f7c
     name: gmp
     evr: 1:6.2.0-13.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnupg2-2.3.3-5.el9_7.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnupg2-2.3.3-6.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 7623034
-    checksum: sha256:88d0f8bfaf376b52de7a56de608af034ceae7a42ca20e32166bc79199cf2234d
+    size: 7635407
+    checksum: sha256:adfd6412516c4783ebe26f0b2f1e912418b1349a8c394c14498075563a81534c
     name: gnupg2
-    evr: 2.3.3-5.el9_7
+    evr: 2.3.3-6.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-9.el9_8.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 55047557
@@ -2387,12 +2387,12 @@ arches:
     checksum: sha256:bad3cba96bab0895adcc5a31adcc03ba223ced531bbf37c7f54c16db1c860373
     name: openldap
     evr: 2.6.13-1.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-3.5.9-1.el9_9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-3.5.10-1.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 54059665
-    checksum: sha256:260f03b85c0f0b1169b4a5ac67afe7a8b1537ef9f3153ffc637d498a56a9ef6a
+    size: 54205691
+    checksum: sha256:b998618b7537c534c7cbb97c71c85307f09733052f1246b07c422ec2be673bc4
     name: openssl
-    evr: 1:3.5.9-1.el9_9
+    evr: 1:3.5.10-1.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-fips-provider-3.0.7-11.el9_8.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 28686020
@@ -2429,12 +2429,12 @@ arches:
     checksum: sha256:96aaea75354d0c85176f47e96f2107de88db093bf31b4baf0abe73c36976526d
     name: shadow-utils
     evr: 2:4.9-17.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-11.el9_8.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-12.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 25117596
-    checksum: sha256:4efcc956008f0468362b41bdba79111c41027b682bcdea3ecca3744cf50ebfd7
+    size: 25131932
+    checksum: sha256:e12cdbf54fd62d3b91b49a0ce753a5e23b520393a80f76b49fc8f036c031468d
     name: sqlite
-    evr: 3.34.1-11.el9_8
+    evr: 3.34.1-12.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zlib-1.2.11-40.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 561153
