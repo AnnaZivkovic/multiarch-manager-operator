@@ -1,0 +1,66 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  annotations:
+    build.appstudio.openshift.io/repo: https://github.com/openshift/multiarch-tuning-operator?rev={{revision}}
+    build.appstudio.redhat.com/commit_sha: '{{revision}}'
+    build.appstudio.redhat.com/pull_request_number: '{{pull_request_number}}'
+    build.appstudio.redhat.com/target_branch: '{{target_branch}}'
+    pipelinesascode.tekton.dev/max-keep-runs: "3"
+    pipelinesascode.tekton.dev/on-cel-expression: event == "pull_request" && target_branch
+      == "fbc"
+  creationTimestamp: null
+  labels:
+    appstudio.openshift.io/application: fbc-v5-2
+    appstudio.openshift.io/component: fbc-v5-2
+    pipelines.appstudio.openshift.io/type: build
+  name: fbc-v5-2-on-pull-request
+  namespace: multiarch-tuning-ope-tenant
+spec:
+  params:
+  - name: dockerfile
+    value: Dockerfile
+  - name: git-url
+    value: '{{source_url}}'
+  - name: image-expires-after
+    value: 5d
+  - name: output-image
+    value: quay.io/redhat-user-workloads/multiarch-tuning-ope-tenant/fbc-v5-2/fbc-v5-2:on-pr-{{revision}}
+  - name: path-context
+    value: .
+  - name: revision
+    value: '{{revision}}'
+  - name: hermetic
+    value: "true"
+  - name: build-args
+    value:
+      - 'BASE_IMAGE=registry.redhat.io/openshift5/ose-operator-registry-rhel9:v5.2'
+      - 'FBC_VERSION=fbc-v5-2'
+      - 'OCP_VERSION=v5.2'
+  taskRunTemplate:
+    serviceAccountName: build-pipeline-fbc-v5-2
+  pipelineRef:
+    resolver: git
+    params:
+    - name: url
+      value: https://github.com/openshift/multiarch-tuning-operator.git
+    - name: revision
+      value: main
+    - name: pathInRepo
+      value: .tekton/fbc-build-pipeline.yaml
+  workspaces:
+  - name: workspace
+    volumeClaimTemplate:
+      metadata:
+        creationTimestamp: null
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi
+      status: {}
+  - name: git-auth
+    secret:
+      secretName: '{{ git_auth_secret }}'
+status: {}

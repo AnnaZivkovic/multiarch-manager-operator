@@ -15,7 +15,7 @@ TARGETS="${TARGETS//,/ }"
 OS_FLAVOR="${FBC_OS:-rhel9}"
 
 # Release configuration (MULTIARCH-6541)
-CONFIGURED_TARGETS="fbc-v4-16 fbc-v4-17 fbc-v4-18 fbc-v4-19 fbc-v4-20 fbc-v4-21 fbc-v4-22 fbc-v4-23 fbc-v5-0"
+CONFIGURED_TARGETS="fbc-v4-16 fbc-v4-17 fbc-v4-18 fbc-v4-19 fbc-v4-20 fbc-v4-21 fbc-v4-22 fbc-v4-23 fbc-v5-0 fbc-v5-1 fbc-v5-2"
 RHEL10_MIN_OCP="4.22"
 
 normalize_target() {
