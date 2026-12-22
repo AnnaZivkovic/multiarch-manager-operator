@@ -19,14 +19,14 @@ arches:
     evr: 2.5.5-3.el9
     sourcerpm: libassuan-2.5.5-3.el9.src.rpm
   source:
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/source/SRPMS/Packages/g/gpgme-1.15.1-6.el9.src.rpm
-    repoid: ubi-9-for-aarch64-baseos-source-rpms
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gpgme-1.15.1-6.el9.src.rpm
+    repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 1737968
     checksum: sha256:ceeb7d42bc8ddf6f09013439bfed4e591411b81293fe3db5e4edb06cbe1879fb
     name: gpgme
     evr: 1.15.1-6.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/source/SRPMS/Packages/l/libassuan-2.5.5-3.el9.src.rpm
-    repoid: ubi-9-for-aarch64-baseos-source-rpms
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/l/libassuan-2.5.5-3.el9.src.rpm
+    repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 586136
     checksum: sha256:dcc858194f9497ec86960651fa76413a9c731f94423d67298e8e3c0c7a5e7806
     name: libassuan
@@ -49,14 +49,14 @@ arches:
     evr: 2.5.5-3.el9
     sourcerpm: libassuan-2.5.5-3.el9.src.rpm
   source:
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/source/SRPMS/Packages/g/gpgme-1.15.1-6.el9.src.rpm
-    repoid: ubi-9-for-ppc64le-baseos-source-rpms
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gpgme-1.15.1-6.el9.src.rpm
+    repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 1737968
     checksum: sha256:ceeb7d42bc8ddf6f09013439bfed4e591411b81293fe3db5e4edb06cbe1879fb
     name: gpgme
     evr: 1.15.1-6.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/source/SRPMS/Packages/l/libassuan-2.5.5-3.el9.src.rpm
-    repoid: ubi-9-for-ppc64le-baseos-source-rpms
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/l/libassuan-2.5.5-3.el9.src.rpm
+    repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 586136
     checksum: sha256:dcc858194f9497ec86960651fa76413a9c731f94423d67298e8e3c0c7a5e7806
     name: libassuan
@@ -79,14 +79,14 @@ arches:
     evr: 2.5.5-3.el9
     sourcerpm: libassuan-2.5.5-3.el9.src.rpm
   source:
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/source/SRPMS/Packages/g/gpgme-1.15.1-6.el9.src.rpm
-    repoid: ubi-9-for-s390x-baseos-source-rpms
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gpgme-1.15.1-6.el9.src.rpm
+    repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 1737968
     checksum: sha256:ceeb7d42bc8ddf6f09013439bfed4e591411b81293fe3db5e4edb06cbe1879fb
     name: gpgme
     evr: 1.15.1-6.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/source/SRPMS/Packages/l/libassuan-2.5.5-3.el9.src.rpm
-    repoid: ubi-9-for-s390x-baseos-source-rpms
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/l/libassuan-2.5.5-3.el9.src.rpm
+    repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 586136
     checksum: sha256:dcc858194f9497ec86960651fa76413a9c731f94423d67298e8e3c0c7a5e7806
     name: libassuan
