@@ -81,13 +81,13 @@ arches:
     name: gnupg2
     evr: 2.3.3-6.el9_9
     sourcerpm: gnupg2-2.3.3-6.el9_9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/gnutls-3.8.10-9.el9_8.aarch64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/gnutls-3.8.10-10.el9_9.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 1340249
-    checksum: sha256:3fb583b2cdf5e1d359fda605e9e192e59f64a4c59f1a194c1334f4f1737f7ad2
+    size: 1341291
+    checksum: sha256:6fd52e184581f34aeffda6f29a3fff3b132e8fcea63c5214570b01cf206a0885
     name: gnutls
-    evr: 3.8.10-9.el9_8
-    sourcerpm: gnutls-3.8.10-9.el9_8.src.rpm
+    evr: 3.8.10-10.el9_9
+    sourcerpm: gnutls-3.8.10-10.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/g/gpgme-1.15.1-6.el9.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
     size: 209615
@@ -312,13 +312,13 @@ arches:
     name: shadow-utils
     evr: 2:4.9-17.el9
     sourcerpm: shadow-utils-4.9-17.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/sqlite-libs-3.34.1-12.el9_9.aarch64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/sqlite-libs-3.34.1-13.el9_9.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
-    size: 660781
-    checksum: sha256:0ba39a53b41a3d55359f92bda9f01ec76d725684ee17416afd174bc6bd1e7a5b
+    size: 661514
+    checksum: sha256:74dd36184de34dba276dc347e3cc81f8d31c7274e6660dbbcfcb57664da1ee2b
     name: sqlite-libs
-    evr: 3.34.1-12.el9_9
-    sourcerpm: sqlite-3.34.1-12.el9_9.src.rpm
+    evr: 3.34.1-13.el9_9
+    sourcerpm: sqlite-3.34.1-13.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/z/zlib-1.2.11-40.el9.aarch64.rpm
     repoid: ubi-9-for-aarch64-baseos-rpms
     size: 94454
@@ -419,12 +419,12 @@ arches:
     checksum: sha256:adfd6412516c4783ebe26f0b2f1e912418b1349a8c394c14498075563a81534c
     name: gnupg2
     evr: 2.3.3-6.el9_9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-9.el9_8.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-10.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 55047557
-    checksum: sha256:ca481ee32a45d6590bda8067e41a7650566f87e25c86ab07cef626af25e2fcfa
+    size: 55102090
+    checksum: sha256:cced825440667d4870d3fcab283bc02be445d4373c578b988972366035c7468d
     name: gnutls
-    evr: 3.8.10-9.el9_8
+    evr: 3.8.10-10.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gpgme-1.15.1-6.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 1737968
@@ -599,12 +599,12 @@ arches:
     checksum: sha256:96aaea75354d0c85176f47e96f2107de88db093bf31b4baf0abe73c36976526d
     name: shadow-utils
     evr: 2:4.9-17.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-12.el9_9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-13.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 25131932
-    checksum: sha256:e12cdbf54fd62d3b91b49a0ce753a5e23b520393a80f76b49fc8f036c031468d
+    size: 25144856
+    checksum: sha256:f7f55d23f1d7d276b2bbc9f1c8a22deb361c0e96cc5dedfba7390a3470c104c1
     name: sqlite
-    evr: 3.34.1-12.el9_9
+    evr: 3.34.1-13.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zlib-1.2.11-40.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 561153
@@ -691,13 +691,13 @@ arches:
     name: gnupg2
     evr: 2.3.3-6.el9_9
     sourcerpm: gnupg2-2.3.3-6.el9_9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/gnutls-3.8.10-9.el9_8.ppc64le.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/gnutls-3.8.10-10.el9_9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 1387107
-    checksum: sha256:463eb83e9ecab029724f145ba7a7a5a4a8abceee64c80b88b1895783e6599eb3
+    size: 1390373
+    checksum: sha256:a2b29824576d0c84560363e0c6cec80881e43cdc85cee9103e4bdf82b3f75762
     name: gnutls
-    evr: 3.8.10-9.el9_8
-    sourcerpm: gnutls-3.8.10-9.el9_8.src.rpm
+    evr: 3.8.10-10.el9_9
+    sourcerpm: gnutls-3.8.10-10.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/g/gpgme-1.15.1-6.el9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
     size: 235171
@@ -922,13 +922,13 @@ arches:
     name: shadow-utils
     evr: 2:4.9-17.el9
     sourcerpm: shadow-utils-4.9-17.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/s/sqlite-libs-3.34.1-12.el9_9.ppc64le.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/s/sqlite-libs-3.34.1-13.el9_9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
-    size: 758940
-    checksum: sha256:7a83579e2278bf45cb793a7c188aec4cc2f4ef08cdb1e1e7b09366258edc3573
+    size: 759046
+    checksum: sha256:69ddb29bcbd2ea5cb18806a758cb0200d616fe77e2b4286fe6fcbb2b513e095e
     name: sqlite-libs
-    evr: 3.34.1-12.el9_9
-    sourcerpm: sqlite-3.34.1-12.el9_9.src.rpm
+    evr: 3.34.1-13.el9_9
+    sourcerpm: sqlite-3.34.1-13.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/ppc64le/baseos/os/Packages/z/zlib-1.2.11-40.el9.ppc64le.rpm
     repoid: ubi-9-for-ppc64le-baseos-rpms
     size: 106130
@@ -1029,12 +1029,12 @@ arches:
     checksum: sha256:adfd6412516c4783ebe26f0b2f1e912418b1349a8c394c14498075563a81534c
     name: gnupg2
     evr: 2.3.3-6.el9_9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-9.el9_8.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-10.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 55047557
-    checksum: sha256:ca481ee32a45d6590bda8067e41a7650566f87e25c86ab07cef626af25e2fcfa
+    size: 55102090
+    checksum: sha256:cced825440667d4870d3fcab283bc02be445d4373c578b988972366035c7468d
     name: gnutls
-    evr: 3.8.10-9.el9_8
+    evr: 3.8.10-10.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gpgme-1.15.1-6.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 1737968
@@ -1209,12 +1209,12 @@ arches:
     checksum: sha256:96aaea75354d0c85176f47e96f2107de88db093bf31b4baf0abe73c36976526d
     name: shadow-utils
     evr: 2:4.9-17.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-12.el9_9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-13.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 25131932
-    checksum: sha256:e12cdbf54fd62d3b91b49a0ce753a5e23b520393a80f76b49fc8f036c031468d
+    size: 25144856
+    checksum: sha256:f7f55d23f1d7d276b2bbc9f1c8a22deb361c0e96cc5dedfba7390a3470c104c1
     name: sqlite
-    evr: 3.34.1-12.el9_9
+    evr: 3.34.1-13.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zlib-1.2.11-40.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 561153
@@ -1301,13 +1301,13 @@ arches:
     name: gnupg2
     evr: 2.3.3-6.el9_9
     sourcerpm: gnupg2-2.3.3-6.el9_9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/gnutls-3.8.10-9.el9_8.s390x.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/gnutls-3.8.10-10.el9_9.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
-    size: 1256149
-    checksum: sha256:7c2e3450f0c4c6b9f43388d6abd4b019c476cd017df3b8534a9f08e765df4ba1
+    size: 1257195
+    checksum: sha256:8b7a771b48b79a0f4e919e0a8fa9e3eb9a99892d009f2741cdc99d571c2a9654
     name: gnutls
-    evr: 3.8.10-9.el9_8
-    sourcerpm: gnutls-3.8.10-9.el9_8.src.rpm
+    evr: 3.8.10-10.el9_9
+    sourcerpm: gnutls-3.8.10-10.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/g/gpgme-1.15.1-6.el9.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
     size: 209562
@@ -1532,13 +1532,13 @@ arches:
     name: shadow-utils
     evr: 2:4.9-17.el9
     sourcerpm: shadow-utils-4.9-17.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/s/sqlite-libs-3.34.1-12.el9_9.s390x.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/s/sqlite-libs-3.34.1-13.el9_9.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
-    size: 654657
-    checksum: sha256:89da293ac0fe4afe7ae2d993b91d58cbd09f2f7d7e787fe614c4b3d59254c2d6
+    size: 653920
+    checksum: sha256:70b5ed6e1b146ebe815ec1c84ab06e303efff25848e481977c886f23c14ef799
     name: sqlite-libs
-    evr: 3.34.1-12.el9_9
-    sourcerpm: sqlite-3.34.1-12.el9_9.src.rpm
+    evr: 3.34.1-13.el9_9
+    sourcerpm: sqlite-3.34.1-13.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/s390x/baseos/os/Packages/z/zlib-1.2.11-40.el9.s390x.rpm
     repoid: ubi-9-for-s390x-baseos-rpms
     size: 100230
@@ -1639,12 +1639,12 @@ arches:
     checksum: sha256:adfd6412516c4783ebe26f0b2f1e912418b1349a8c394c14498075563a81534c
     name: gnupg2
     evr: 2.3.3-6.el9_9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-9.el9_8.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-10.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 55047557
-    checksum: sha256:ca481ee32a45d6590bda8067e41a7650566f87e25c86ab07cef626af25e2fcfa
+    size: 55102090
+    checksum: sha256:cced825440667d4870d3fcab283bc02be445d4373c578b988972366035c7468d
     name: gnutls
-    evr: 3.8.10-9.el9_8
+    evr: 3.8.10-10.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gpgme-1.15.1-6.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 1737968
@@ -1819,12 +1819,12 @@ arches:
     checksum: sha256:96aaea75354d0c85176f47e96f2107de88db093bf31b4baf0abe73c36976526d
     name: shadow-utils
     evr: 2:4.9-17.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-12.el9_9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-13.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 25131932
-    checksum: sha256:e12cdbf54fd62d3b91b49a0ce753a5e23b520393a80f76b49fc8f036c031468d
+    size: 25144856
+    checksum: sha256:f7f55d23f1d7d276b2bbc9f1c8a22deb361c0e96cc5dedfba7390a3470c104c1
     name: sqlite
-    evr: 3.34.1-12.el9_9
+    evr: 3.34.1-13.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zlib-1.2.11-40.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 561153
@@ -1925,13 +1925,13 @@ arches:
     name: gnupg2
     evr: 2.3.3-6.el9_9
     sourcerpm: gnupg2-2.3.3-6.el9_9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/gnutls-3.8.10-9.el9_8.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/gnutls-3.8.10-10.el9_9.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 1453587
-    checksum: sha256:c3cf86f785c672da854c018b68dd83719a486a78a11512143861aa3ba3856293
+    size: 1448366
+    checksum: sha256:f7c664b8ee73f191fe1a43f2d1473fd80272f49a0751bd1094f1d9e239d067a9
     name: gnutls
-    evr: 3.8.10-9.el9_8
-    sourcerpm: gnutls-3.8.10-9.el9_8.src.rpm
+    evr: 3.8.10-10.el9_9
+    sourcerpm: gnutls-3.8.10-10.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/gpgme-1.15.1-6.el9.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
     size: 215857
@@ -2156,13 +2156,13 @@ arches:
     name: shadow-utils
     evr: 2:4.9-17.el9
     sourcerpm: shadow-utils-4.9-17.el9.src.rpm
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/s/sqlite-libs-3.34.1-12.el9_9.x86_64.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/s/sqlite-libs-3.34.1-13.el9_9.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
-    size: 665692
-    checksum: sha256:05db28a5bed8569e71f3a9259451c59f4c224238708e440ee7b93f06425d2529
+    size: 666679
+    checksum: sha256:9f6bdd5ce5baba81c12a3e2dd7eaff26fa5c4c33a15045a1d5606d434f24c70a
     name: sqlite-libs
-    evr: 3.34.1-12.el9_9
-    sourcerpm: sqlite-3.34.1-12.el9_9.src.rpm
+    evr: 3.34.1-13.el9_9
+    sourcerpm: sqlite-3.34.1-13.el9_9.src.rpm
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/z/zlib-1.2.11-40.el9.x86_64.rpm
     repoid: ubi-9-for-x86_64-baseos-rpms
     size: 95708
@@ -2249,12 +2249,12 @@ arches:
     checksum: sha256:adfd6412516c4783ebe26f0b2f1e912418b1349a8c394c14498075563a81534c
     name: gnupg2
     evr: 2.3.3-6.el9_9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-9.el9_8.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gnutls-3.8.10-10.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 55047557
-    checksum: sha256:ca481ee32a45d6590bda8067e41a7650566f87e25c86ab07cef626af25e2fcfa
+    size: 55102090
+    checksum: sha256:cced825440667d4870d3fcab283bc02be445d4373c578b988972366035c7468d
     name: gnutls
-    evr: 3.8.10-9.el9_8
+    evr: 3.8.10-10.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/gpgme-1.15.1-6.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 1737968
@@ -2429,12 +2429,12 @@ arches:
     checksum: sha256:96aaea75354d0c85176f47e96f2107de88db093bf31b4baf0abe73c36976526d
     name: shadow-utils
     evr: 2:4.9-17.el9
-  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-12.el9_9.src.rpm
+  - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/s/sqlite-3.34.1-13.el9_9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
-    size: 25131932
-    checksum: sha256:e12cdbf54fd62d3b91b49a0ce753a5e23b520393a80f76b49fc8f036c031468d
+    size: 25144856
+    checksum: sha256:f7f55d23f1d7d276b2bbc9f1c8a22deb361c0e96cc5dedfba7390a3470c104c1
     name: sqlite
-    evr: 3.34.1-12.el9_9
+    evr: 3.34.1-13.el9_9
   - url: https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zlib-1.2.11-40.el9.src.rpm
     repoid: ubi-9-for-x86_64-baseos-source-rpms
     size: 561153
